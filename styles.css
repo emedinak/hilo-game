@@ -1,0 +1,377 @@
+:root{
+  --bg:#0b1020;
+  --card:#121a33;
+  --text:#e9ecf5;
+  --muted:#aab2d5;
+  --border:rgba(255,255,255,.12);
+  --shadow: 0 14px 50px rgba(0,0,0,.45);
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background:
+    radial-gradient(1000px 600px at 20% 10%, rgba(90,120,255,.18), transparent 60%),
+    radial-gradient(900px 600px at 90% 30%, rgba(0,255,180,.10), transparent 55%),
+    var(--bg);
+  color:var(--text);
+}
+
+.app{
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 24px 18px 40px;
+}
+
+.top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+h1{margin:0; font-size: 28px}
+.sub{margin:6px 0 0; color:var(--muted)}
+
+/* HUD */
+.hud{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin: 14px 0 22px;
+}
+
+.pill{
+  background: rgba(255,255,255,.06);
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  color: var(--muted);
+}
+.pill strong{color:var(--text)}
+
+/* Main layout */
+.table{
+  display:block;
+}
+
+/* Generic panel */
+.slot{
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+/* Labels */
+.label{
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: .2px;
+  margin-bottom: 10px;
+}
+
+/* Cards */
+.cardFace{
+  width: min(260px, 70vw);
+  aspect-ratio: 5/7;
+  margin: 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius: 16px;
+  background: rgba(255,255,255,.02);
+}
+
+.cardFace > span{
+  display:block;
+  width: 100%;
+  height: 100%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  filter: drop-shadow(0 14px 30px rgba(0,0,0,.35));
+}
+
+/* Buttons */
+.controls{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin-top: 14px;
+}
+
+.btn{
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 11px 14px;
+  font-weight: 700;
+  color: var(--text);
+  background: rgba(255,255,255,.06);
+  cursor:pointer;
+  transition: transform .08s ease, opacity .2s ease;
+}
+.btn:active{ transform: translateY(1px) scale(.99); }
+.btn:disabled{ opacity:.45; cursor:not-allowed; }
+
+.btn.ok{ background: rgba(0,255,180,.12); }
+.btn.danger{ background: rgba(255,80,110,.12); }
+.btn.ghost{ background: transparent; }
+
+/* Flip */
+.scene{
+  perspective: 1100px;
+  width: min(260px, 70vw);
+  margin: 0 auto;
+}
+
+.flipCard{
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5/7;
+  transform-style: preserve-3d;
+  transition: transform 650ms cubic-bezier(.2,.8,.2,1);
+}
+
+.flipCard.isRevealed{ transform: rotateY(180deg); }
+
+.face{
+  position:absolute;
+  inset:0;
+  backface-visibility: hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius: 16px;
+}
+
+.face.back{ transform: rotateY(0deg); }
+.face.front{ transform: rotateY(180deg); }
+
+/* Message */
+.message{
+  text-align:center;
+  margin-top: 12px;
+  min-height: 22px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* History */
+.history{
+  margin-top: 22px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+.history h2{margin:0 0 10px; font-size: 16px; color: var(--muted);}
+
+.historyList{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.chip{
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.06);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* Footer */
+.footer{
+  margin-top: 18px;
+  color: rgba(255,255,255,.55);
+  text-align:center;
+}
+
+.footer a{
+  color: rgba(255,255,255,.75);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255,255,255,.25);
+}
+.footer a:hover{
+  color: rgba(255,255,255,.95);
+  border-bottom-color: rgba(255,255,255,.55);
+}
+.footer .credits{
+  margin-top: 6px;
+  opacity: .75;
+}
+
+/* --- MERGED PANEL STYLES --- */
+.slot.merged{
+  padding: 18px;
+  max-width: 100%;     /* ancho del panel */
+  margin: 0 auto;       /* centro */
+  display:flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mergedHeader{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 200px;          /* ⬅️ separación entre “Current” y “Next” */
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.mergedCards{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 18px;
+  align-items: center;
+  justify-items: center;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Ensure both current + next have same size and no auto-centering gaps */
+.mergedCards .cardFace,
+.mergedCards .scene{
+  margin: 0;
+}
+
+@media (max-width: 860px){
+  .slot.merged{ max-width: 92vw; }
+
+  .mergedHeader{
+    grid-template-columns: 1fr;
+    row-gap: 6px;
+  }
+
+  .mergedCards{
+    grid-template-columns: 1fr;
+    row-gap: 12px;
+  }
+}
+
+/* ===== Feedback panel (success/fail) ===== */
+#panel{
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 150ms ease;
+}
+
+#panel.is-success{
+  border-color: rgba(0,255,180,.45);
+  box-shadow: 0 0 0 1px rgba(0,255,180,.20), var(--shadow);
+}
+
+#panel.is-fail{
+  border-color: rgba(255,80,110,.55);
+  box-shadow: 0 0 0 1px rgba(255,80,110,.22), var(--shadow);
+}
+
+@keyframes panelShake{
+  0%{ transform: translateX(0); }
+  20%{ transform: translateX(-10px); }
+  40%{ transform: translateX(10px); }
+  60%{ transform: translateX(-7px); }
+  80%{ transform: translateX(7px); }
+  100%{ transform: translateX(0); }
+}
+
+#panel.shake{
+  animation: panelShake 420ms ease;
+}
+
+/* Helps the slide animation */
+#currentCard, #scene{
+  will-change: transform, opacity;
+}
+
+/* ===== Splash / Cover ===== */
+.splash{
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(1000px 600px at 20% 10%, rgba(90,120,255,.20), transparent 60%),
+    radial-gradient(900px 600px at 90% 30%, rgba(0,255,180,.12), transparent 55%),
+    rgba(6,10,22,.92);
+  backdrop-filter: blur(10px);
+}
+
+.splashCard{
+  width: min(560px, 92vw);
+  border-radius: 22px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+  box-shadow: 0 18px 60px rgba(0,0,0,.55);
+  padding: 28px 22px;
+  text-align: center;
+}
+
+.splashTitle{
+  font-size: 44px;
+  font-weight: 900;
+  letter-spacing: .5px;
+  margin: 6px 0 8px;
+}
+
+.splashSubtitle{
+  color: rgba(255,255,255,.72);
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.splashBtn{
+  padding: 12px 18px;
+  border-radius: 16px;
+  font-size: 16px;
+  min-width: 140px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.35);
+}
+
+.splashBtn:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 16px 38px rgba(0,0,0,.45);
+}
+
+.splashBtn:active{
+  transform: translateY(0px) scale(.99);
+}
+
+.splashHint{
+  margin-top: 14px;
+  color: rgba(255,255,255,.55);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* Smooth hide */
+.splash.isHidden{
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms ease;
+}
+
+/* ===== Label micro-interactions ===== */
+#labelCurrent, #labelNext{
+  transition: opacity 180ms ease, transform 180ms ease, color 180ms ease;
+}
+
+.labels-shift #labelCurrent{
+  opacity: .45;
+  transform: translateY(1px);
+}
+
+.labels-shift #labelNext{
+  opacity: 1;
+  color: var(--text);
+  transform: translateY(-1px);
+}

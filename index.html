@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HiLo Game</title>
+    <link rel="stylesheet" href="playing-cards.min.css" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <div id="splash" class="splash">
+        <div class="splashCard">
+            <div class="splashTitle">HiLo Game</div>
+            <div class="splashSubtitle">Higher or lower — beat your best streak.</div>
+            <button id="btnPlay" class="btn splashBtn ok">Play</button>
+        </div>
+    </div>
+
+    <main class="app" id="gameUI">
+        <header class="top">
+            <div>
+                <h1>HiLo Game</h1>
+                <p class="sub">Will the next card be higher or lower?</p>
+            </div>
+        </header>
+
+        <section class="hud">
+            <div class="pill">Score: <strong id="score">0</strong></div>
+            <div class="pill">Best: <strong id="best">0</strong></div>
+            <div class="pill">Deck left: <strong id="left">52</strong></div>
+            <div class="pill">Chance ↑: <strong id="pHigh">–</strong></div>
+            <div class="pill">Chance ↓: <strong id="pLow">–</strong></div>
+        </section>
+
+        <section class="table">
+            <div class="slot merged" id="panel">
+                <div class="mergedHeader">
+                    <div class="label" id="labelCurrent">Current</div>
+                    <div class="label" id="labelNext">Next</div>
+                </div>
+
+                <div class="mergedCards">
+                    <!-- CURRENT -->
+                    <div id="currentCard" class="cardFace">
+                        <span class="pcard-back"></span>
+                    </div>
+
+                    <!-- NEXT (flip) -->
+                    <div class="scene" id="scene">
+                        <div class="flipCard" id="flipCard" aria-live="polite">
+                            <div class="face front">
+                                <div id="nextFront" class="cardFace">
+                                    <span class="pcard-as"></span>
+                                </div>
+                            </div>
+                            <div class="face back">
+                                <div class="cardFace">
+                                    <span class="pcard-back"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="message" class="message"></div>
+
+                <div class="controls">
+                    <button id="btnLower" class="btn danger">Lower ↓</button>
+                    <button id="btnHigher" class="btn ok">Higher ↑</button>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="history">
+            <h2>History</h2>
+            <div id="history" class="historyList"></div>
+        </section>
+
+        <footer class="footer">
+            <small>
+                Built by <strong>Eduardo Medina Krumholz</strong> ·
+                <a href="mailto:emedinak7@gmail.com">emedinak7@gmail.com</a> ·
+                <a href="https://www.linkedin.com/in/eduardo-medina-krumholz-3b756b243/" target="_blank"
+                    rel="noreferrer">LinkedIn</a> ·
+                <a href="https://github.com/emedinak" target="_blank" rel="noreferrer">GitHub</a>
+            </small>
+            <div class="credits">
+                <small>Card assets: svg-playing-cards (MIT License)</small>
+            </div>
+        </footer>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
